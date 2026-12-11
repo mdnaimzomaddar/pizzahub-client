@@ -2,6 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export const categories = [
   "Classic Pizzas",
@@ -15,90 +25,77 @@ export const categories = [
 export default function MenuFilters({ initial }) {
   const router = useRouter();
   const [search, setSearch] = useState(initial.search || "");
-  const [category, setCategory] = useState(initial.category || "");
+  const [category, setCategory] = useState(initial.category || "all");
   const [location, setLocation] = useState(initial.location || "");
-  const [sort, setSort] = useState(initial.sort || "");
+  const [sort, setSort] = useState(initial.sort || "newest");
 
   function applyFilters(e) {
     e.preventDefault();
     const params = new URLSearchParams();
     if (search) params.set("search", search);
-    if (category) params.set("category", category);
+    if (category !== "all") params.set("category", category);
     if (location) params.set("location", location);
-    if (sort) params.set("sort", sort);
+    if (sort !== "newest") params.set("sort", sort);
     router.push(`/menu?${params.toString()}`);
   }
 
   function clearFilters() {
     setSearch("");
-    setCategory("");
+    setCategory("all");
     setLocation("");
-    setSort("");
+    setSort("newest");
     router.push("/menu");
   }
 
-  const inputStyle =
-    "h-10 w-full rounded-md border border-gray-300 bg-white px-3 text-sm outline-none focus:border-red-500";
-
   return (
-    <form
-      onSubmit={applyFilters}
-      className="grid gap-3 rounded-xl border bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5"
-    >
-      <input
-        type="text"
-        placeholder="Search pizza..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className={inputStyle}
-      />
+    <Card className="p-4">
+      <form onSubmit={applyFilters} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <Input
+          placeholder="Search pizza..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
-      <select
-        value={category}
-        onChange={(e) => setCategory(e.target.value)}
-        className={inputStyle}
-      >
-        <option value="">All Categories</option>
-        {categories.map((c) => (
-          <option key={c} value={c}>
-            {c}
-          </option>
-        ))}
-      </select>
+        <Select value={category} onValueChange={setCategory}>
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Category" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Categories</SelectItem>
+            {categories.map((c) => (
+              <SelectItem key={c} value={c}>
+                {c}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
-      <input
-        type="text"
-        placeholder="Location (e.g. Dhaka)"
-        value={location}
-        onChange={(e) => setLocation(e.target.value)}
-        className={inputStyle}
-      />
+        <Input
+          placeholder="Location (e.g. Dhaka)"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+        />
 
-      <select
-        value={sort}
-        onChange={(e) => setSort(e.target.value)}
-        className={inputStyle}
-      >
-        <option value="">Newest First</option>
-        <option value="price_asc">Price: Low to High</option>
-        <option value="price_desc">Price: High to Low</option>
-      </select>
+        <Select value={sort} onValueChange={setSort}>
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Sort" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="newest">Newest First</SelectItem>
+            <SelectItem value="price_asc">Price: Low to High</SelectItem>
+            <SelectItem value="price_desc">Price: High to Low</SelectItem>
+          </SelectContent>
+        </Select>
 
-      <div className="flex gap-2">
-        <button
-          type="submit"
-          className="h-10 flex-1 rounded-md bg-red-600 text-sm font-medium text-white hover:bg-red-700"
-        >
-          Search
-        </button>
-        <button
-          type="button"
-          onClick={clearFilters}
-          className="h-10 rounded-md border border-gray-300 px-3 text-sm hover:bg-gray-100"
-        >
-          Clear
-        </button>
-      </div>
-    </form>
+        <div className="flex gap-2">
+          <Button type="submit" className="flex-1 bg-red-600 hover:bg-red-700">
+            Search
+          </Button>
+          <Button type="button" variant="outline" onClick={clearFilters}>
+            Clear
+          </Button>
+        </div>
+      </form>
+    </Card>
   );
 }

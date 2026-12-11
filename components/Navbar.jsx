@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { HiMenu, HiX } from "react-icons/hi";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "Home" },
@@ -39,8 +41,8 @@ export default function Navbar() {
           </Link>
           <Link
             href="/register"
-            className="rounded-md bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700"
-          >
+                className={cn(buttonVariants(), "bg-red-600 text-white hover:bg-red-700")}
+            >
             Sign Up
           </Link>
         </div>
@@ -74,7 +76,7 @@ export default function Navbar() {
           <Link
             href="/register"
             onClick={() => setOpen(false)}
-            className="rounded-md bg-red-600 px-4 py-2 text-center font-medium text-white"
+            className={cn(buttonVariants(), "bg-red-600 text-white hover:bg-red-700")}
           >
             Sign Up
           </Link>

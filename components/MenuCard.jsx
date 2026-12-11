@@ -1,25 +1,33 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export default function MenuCard({ item }) {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-xl border bg-white shadow-sm">
+    <Card className="flex h-full flex-col overflow-hidden py-0">
       <img
         src={item.images?.[0]}
         alt={item.itemName}
         className="h-48 w-full object-cover"
       />
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <span className="text-xs font-semibold text-orange-600">{item.category}</span>
+      <CardContent className="flex flex-1 flex-col gap-2 p-4">
+        <Badge className="w-fit bg-orange-100 text-orange-700 hover:bg-orange-100">
+          {item.category}
+        </Badge>
         <h3 className="text-lg font-bold">{item.itemName}</h3>
         <p className="text-sm text-gray-500">📍 {item.location}</p>
-        <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="text-lg font-bold text-red-600">${item.price}</span>
-          <Button asChild className="bg-red-600 hover:bg-red-700">
-            <Link href={`/menu/${item._id}`}>View Details</Link>
-          </Button>
-        </div>
-      </div>
-    </div>
+      </CardContent>
+      <CardFooter className="flex items-center justify-between p-4 pt-0">
+        <span className="text-lg font-bold text-red-600">${item.price}</span>
+        <Link
+          href={`/menu/${item._id}`}
+          className={cn(buttonVariants(), "bg-red-600 text-white hover:bg-red-700")}
+        >
+          View Details
+        </Link>
+      </CardFooter>
+    </Card>
   );
 }
