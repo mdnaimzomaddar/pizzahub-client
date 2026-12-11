@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import MenuCard from "@/components/MenuCard";
 import MenuFilters from "@/components/MenuFilters";
 import { getMenuItems } from "@/lib/api";
+import MenuBanner from "@/components/MenuBanner";
 
 async function MenuList({ query }) {
   const items = await getMenuItems(query);
@@ -48,10 +49,11 @@ export default async function MenuPage({ searchParams }) {
   return (
     <main className="bg-orange-50">
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <h1 className="mb-6 text-3xl font-bold text-red-700">Browse Menu</h1>
+        <MenuBanner />
 
-        <MenuFilters initial={params} />
-
+        <div className="mt-8">
+          <MenuFilters initial={params} />
+        </div>
         <div className="mt-8">
           <Suspense key={queryString} fallback={<LoadingGrid />}>
             <MenuList query={queryString} />
