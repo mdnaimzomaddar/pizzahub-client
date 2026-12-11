@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useRouter } from "next/navigation";
 
 const statusColor = {
   pending: "bg-yellow-100 text-yellow-800",
@@ -24,6 +25,7 @@ const statusColor = {
 export default function MyItemsPage() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   async function loadItems() {
     try {
@@ -36,7 +38,10 @@ export default function MyItemsPage() {
   }
 
   useEffect(() => {
-    loadItems();
+    apiFetch("/api/vendor/items")
+      .then((data) => setItems(data))
+      .catch((error) => toast.error(error.message))
+      .finally(() => setLoading(false));
   }, []);
 
   async function toggleAvailability(id) {
@@ -95,6 +100,13 @@ export default function MyItemsPage() {
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => router.push(`/dashboard/vendor/items/${item._id}/edit`)}
+                      >
+                        Edit
+                      </Button>
                       {["approved", "inactive"].includes(item.status) && (
                         <Button size="sm" variant="outline" onClick={() => toggleAvailability(item._id)}>
                           {item.status === "approved" ? "Turn Off" : "Turn On"}
