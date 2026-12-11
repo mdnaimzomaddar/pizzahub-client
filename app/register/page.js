@@ -8,6 +8,8 @@ import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { FcGoogle } from "react-icons/fc";
+import { Separator } from "@/components/ui/separator";
 import {
   Card,
   CardContent,
@@ -64,6 +66,10 @@ export default function RegisterPage() {
     router.refresh();
   }
 
+    async function handleGoogle() {
+    await authClient.signIn.social({ provider: "google", callbackURL: "/" });
+  }
+
   return (
     <main className="bg-orange-50 px-4 py-12">
       <Card className="mx-auto max-w-md">
@@ -109,6 +115,17 @@ export default function RegisterPage() {
               {loading ? "Creating account..." : "Sign Up"}
             </Button>
           </form>
+          
+          <div className="my-4 flex items-center gap-3">
+            <Separator className="flex-1" />
+            <span className="text-xs text-gray-500">OR</span>
+            <Separator className="flex-1" />
+          </div>
+
+          <Button type="button" variant="outline" onClick={handleGoogle} className="w-full">
+            <FcGoogle className="mr-2 text-xl" />
+            Continue with Google
+          </Button>
 
           <p className="mt-4 text-center text-sm text-gray-600">
             Already have an account?{" "}
