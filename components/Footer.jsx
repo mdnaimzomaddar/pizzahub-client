@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FaFacebookF, FaXTwitter, FaInstagram } from "react-icons/fa6";
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
-import CurrentYear from "@/components/CurrentYear";
+// import CurrentYear from "@/components/CurrentYear";
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaPizzaSlice } from "react-icons/fa";
 
 export default function Footer() {
   return (
@@ -9,7 +9,12 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 md:grid-cols-4">
         {/* Logo + description */}
         <div>
-          <h3 className="text-2xl font-extrabold">🍕 PizzaHub</h3>
+          <h3 className="flex items-center gap-2 text-2xl font-bold">
+            <FaPizzaSlice className="text-orange-400" />
+            <span className="font-display">
+              PizzaHub<span className="text-orange-400">.</span>
+            </span>
+          </h3>
           <p className="mt-3 text-sm text-orange-100">
             Discover local pizza shops, browse menus and get hot, fresh pizza delivered to your door.
           </p>
@@ -54,7 +59,8 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-red-800 py-4 text-center text-sm text-orange-200">
-        © <CurrentYear /> PizzaHub. All rights reserved.
+        {/* © <CurrentYear /> PizzaHub. All rights reserved. */}
+        © 2026 PizzaHub. All rights reserved.
       </div>
     </footer>
   );
