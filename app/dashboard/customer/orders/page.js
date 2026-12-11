@@ -1,0 +1,113 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { apiFetch } from "@/lib/api-client";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+const statusColor = {
+  pending: "bg-yellow-100 text-yellow-800",
+  accepted: "bg-green-100 text-green-800",
+  rejected: "bg-red-100 text-red-800",
+  cancelled: "bg-gray-200 text-gray-700",
+};
+
+export default function MyOrdersPage() {
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  async function loadOrders() {
+    try {
+      setOrders(await apiFetch("/api/orders/my"));
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    apiFetch("/api/orders/my")
+      .then(setOrders)
+      .catch((error) => toast.error(error.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  async function cancelOrder(id) {
+    if (!window.confirm("Cancel this order?")) return;
+    try {
+      const res = await apiFetch(`/api/orders/${id}/cancel`, { method: "PATCH" });
+      toast.success(res.message);
+      loadOrders();
+    } catch (error) {
+      toast.error(error.message);
+    }
+  }
+
+  if (loading) return <p className="animate-pulse text-gray-500">Loading your orders...</p>;
+
+  return (
+    <div>
+      <h1 className="mb-6 text-2xl font-bold text-red-700">My Orders</h1>
+
+      {orders.length === 0 ? (
+        <p className="text-gray-500">You have not placed any orders yet.</p>
+      ) : (
+        <div className="overflow-x-auto rounded-xl border bg-white">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Item</TableHead>
+                <TableHead>Vendor</TableHead>
+                <TableHead>Delivery Date</TableHead>
+                <TableHead>Address</TableHead>
+                <TableHead>Requested On</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Action</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {orders.map((order) => (
+                <TableRow key={order._id}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={order.itemImage}
+                        alt={order.itemName}
+                        className="h-12 w-16 rounded object-cover"
+                      />
+                      <span className="font-medium">{order.itemName || "Removed item"}</span>
+                    </div>
+                  </TableCell>
+                  <TableCell>{order.vendorName || "Unknown"}</TableCell>
+                  <TableCell>{new Date(order.deliveryDate).toLocaleDateString()}</TableCell>
+                  <TableCell className="max-w-48 whitespace-normal">{order.deliveryAddress}</TableCell>
+                  <TableCell>{new Date(order.createdAt).toLocaleDateString()}</TableCell>
+                  <TableCell>
+                    <Badge className={`capitalize ${statusColor[order.status]}`}>{order.status}</Badge>
+                  </TableCell>
+                  <TableCell>
+                    {order.status === "pending" && (
+                      <Button size="sm" variant="destructive" onClick={() => cancelOrder(order._id)}>
+                        Cancel
+                      </Button>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+    </div>
+  );
+}
