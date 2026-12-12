@@ -13,6 +13,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Fragment } from "react";
+import OrderTimeline from "@/components/OrderTimeline";
 
 const statusColor = {
   pending: "bg-yellow-100 text-yellow-800",
@@ -24,6 +26,7 @@ const statusColor = {
 export default function MyOrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [openId, setOpenId] = useState(null);
 
   async function loadOrders() {
     try {
@@ -77,6 +80,7 @@ export default function MyOrdersPage() {
             </TableHeader>
             <TableBody>
               {orders.map((order) => (
+                <Fragment key={order._id}>
                 <TableRow key={order._id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
@@ -95,14 +99,33 @@ export default function MyOrdersPage() {
                   <TableCell>
                     <Badge className={`capitalize ${statusColor[order.status]}`}>{order.status}</Badge>
                   </TableCell>
+                  
                   <TableCell>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="mr-2"
+                      onClick={() => setOpenId(openId === order._id ? null : order._id)}
+                    >
+                      {openId === order._id ? "Hide" : "Details"}
+                    </Button>
                     {order.status === "pending" && (
                       <Button size="sm" variant="destructive" onClick={() => cancelOrder(order._id)}>
                         Cancel
                       </Button>
                     )}
+                    {order.status === "accepted" && (
+                      <Button
+                        size="sm"
+                        className="bg-green-600 hover:bg-green-700"
+                        onClick={() => toast.info("Payment on delivery. Online payment is coming soon!")}
+                      >
+                        Pay Now
+                      </Button>
+                    )}
                   </TableCell>
                 </TableRow>
+                </Fragment>
               ))}
             </TableBody>
           </Table>
