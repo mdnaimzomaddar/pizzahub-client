@@ -3,18 +3,9 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  FaChartPie,
-  FaPizzaSlice,
-  FaPlusCircle,
-  FaClipboardList,
-  FaCrown,
-  FaUser,
-  FaUsers,
-  FaMoneyBillWave,
-} from "react-icons/fa";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
+import { FaChartPie, FaPizzaSlice, FaPlusCircle, FaClipboardList, FaCrown, FaUser, FaUsers, FaMoneyBillWave, FaHeart } from "react-icons/fa";
 
 const menus = {
   vendor: [
@@ -29,6 +20,7 @@ const menus = {
     { href: "/dashboard/customer", label: "Overview", icon: FaChartPie },
     { href: "/dashboard/customer/orders", label: "My Orders", icon: FaClipboardList },
     { href: "/dashboard/profile", label: "Profile Settings", icon: FaUser },
+    { href: "/dashboard/customer/favorites", label: "My Favorites", icon: FaHeart },
   ],
   admin: [
     { href: "/dashboard/admin", label: "Overview", icon: FaChartPie },
