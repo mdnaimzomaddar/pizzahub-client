@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 import { Playfair_Display } from "next/font/google";
+import FavoritesProvider from "@/components/FavoritesProvider";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -33,10 +34,12 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="flex flex-col" suppressHydrationWarning>
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
-        <Toaster richColors position="top-right" />
+        <FavoritesProvider>
+          <Navbar />
+          <div className="flex-1">{children}</div>
+          <Footer />
+          <Toaster richColors position="top-right" />
+        </FavoritesProvider>
       </body>
     </html>
   );
