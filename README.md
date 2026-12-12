@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# PizzaHub — Pizza Ordering & Delivery Platform
 
-## Getting Started
+PizzaHub is a role-based pizza ordering platform. Customers discover local pizza shops, browse menus and place orders. Restaurants (vendors) publish menu items and manage incoming orders. Admins review menu items, manage users and monitor transactions.
 
-First, run the development server:
+## Live Links
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Live Site:** https://pizzahub-client-omega.vercel.app/
+- **Client Repository:** https://github.com/mdnaimzomaddar/pizzahub-client
+- **Server Repository:** https://github.com/mdnaimzomaddar/pizzahub-server
+
+## Admin Credentials (for testing)
+
+- **Email:** wpexpert.naim@gmail.com
+- **Password:** Pizza123@
+
+Stripe test card: `4242 4242 4242 4242`, any future date (e.g. 12/34), CVC `123`.
+
+## Key Features
+
+**Public**
+- Home page with banner, featured items (Premium vendors shown first), categories, and informative sections with Framer Motion animations
+- Browse Menu with search, category and location filters, and price sorting (low to high, high to low)
+- Loading skeletons, empty states, custom 404 and error pages
+
+**Customer**
+- Order form with delivery date, address and message
+- Duplicate active order prevention (same item and date)
+- My Orders with order details, status timeline and cancel for pending orders
+- Favorites (wishlist) and an order count cart icon in the navbar
+- Dashboard overview with statistics and charts
+
+**Vendor**
+- Add, update, delete menu items with image upload (ImgBB)
+- Free plan limit of 3 active items, Premium for unlimited items
+- Accept or reject customer orders (only pending, only once)
+- Stripe Checkout subscription with webhook verification
+- Dashboard overview with statistics and charts
+
+**Admin**
+- Approve, reject, change status and delete menu items
+- Manage users with search, role filter, and block or unblock
+- Read-only transactions list
+- Dashboard overview with statistics and charts
+
+**Security**
+- Better Auth (email and password, Google OAuth)
+- Admin accounts cannot be created through public registration
+- JWT verification and role-based middleware on the server
+- Blocked users are rejected by the server
+- Premium is activated only after a verified Stripe webhook event
+
+## Technology Stack
+
+**Frontend**
+- next, react, react-dom
+- tailwindcss, shadcn/ui (radix-ui, class-variance-authority, clsx,           tailwind-merge, tw-animate-css)
+- framer-motion
+- better-auth
+- mongodb (Better Auth adapter)
+- react-icons
+- sonner (toast notifications)
+- recharts (charts)
+
+**Backend** (see server repository)
+- express, cors, dotenv, mongodb, jose, stripe
+
+
+### 1. Advanced search and sorting
+
+The Browse Menu page keeps filters in the URL, so results survive a reload and links can be shared.
+
+```
+GET /api/menu?search=pepperoni&category=Meat Lovers&location=Dhaka&sort=price_asc
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Query parameter | Meaning |
+|---|---|
+| `search` | Case-insensitive partial match on item name |
+| `category` | Exact category |
+| `location` | Case-insensitive partial match on location |
+| `sort` | `price_asc`, `price_desc`, otherwise newest first |
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Only items with status `approved` are returned. Special characters in the search text are escaped, so they cannot break the query.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. JWT / token verification
 
-## Learn More
+1. After login, Better Auth issues a JWT (`authClient.token()`).
+2. The client sends it as `Authorization: Bearer <token>` on every protected request.
+3. The server middleware `verifyToken` checks the signature against the public keys at `/api/auth/jwks`, plus issuer and audience.
+4. The user is then loaded from the database, so the real role and the blocked status are always used, never the values sent by the client.
+5. `requireRole("admin" | "vendor" | "customer")` allows or denies the route.
 
-To learn more about Next.js, take a look at the following resources:
+Responses: `401` for a missing, invalid or expired token, `403` for a wrong role or a blocked user.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3. Professional appearance
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Custom hero and banner sections, Playfair Display headings, consistent warm red, orange and cream theme, equal-height cards, blurred navbar, and responsive layouts.
