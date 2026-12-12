@@ -10,7 +10,7 @@ PizzaHub is a role-based pizza ordering platform. Customers discover local pizza
 
 ## Admin Credentials (for testing)
 
-- **Email:** wpexpert.naim@gmail.com
+- **Email:** mrnaimzomaddar461@gmail.com
 - **Password:** Pizza123@
 
 Stripe test card: `4242 4242 4242 4242`, any future date (e.g. 12/34), CVC `123`.
