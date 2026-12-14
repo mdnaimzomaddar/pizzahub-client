@@ -5,15 +5,18 @@ import { toast } from "sonner";
 import { apiFetch } from "@/lib/api-client";
 import StatCard from "@/components/StatCard";
 import { SimpleBarChart, SimplePieChart } from "@/components/Charts";
+import { authClient } from "@/lib/auth-client";
 
 export default function AdminOverview() {
   const [stats, setStats] = useState(null);
+  const { data: session } = authClient.useSession();
 
   useEffect(() => {
+    if (!session?.user || session.user.role !== "admin") return;
     apiFetch("/api/stats/admin")
       .then(setStats)
       .catch((error) => toast.error(error.message));
-  }, []);
+  }, [session]);
 
   if (!stats) return <p className="animate-pulse text-gray-500">Loading dashboard...</p>;
 

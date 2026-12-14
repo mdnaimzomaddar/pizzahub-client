@@ -55,6 +55,15 @@ export default function DashboardLayout({ children }) {
     }
   }, [isPending, user, isRoot, inWrongArea, role, router]);
 
+  // টোকেন এর জন্য অপেক্ষা করুন - session থাকলে টোকেন চেক করুন
+  if (isPending || !user) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <p className="animate-pulse text-gray-500">Loading dashboard...</p>
+      </div>
+    );
+  }
+
   if (isPending || !user || isRoot || inWrongArea) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">

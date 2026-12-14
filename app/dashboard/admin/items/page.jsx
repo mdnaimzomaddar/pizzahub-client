@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api-client";
+import { authClient } from "@/lib/auth-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,6 +35,7 @@ export default function AdminItemsPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
+  const { data: session } = authClient.useSession();
 
   async function loadItems(currentSearch = search, currentStatus = status) {
     setLoading(true);
@@ -50,11 +52,12 @@ export default function AdminItemsPage() {
   }
 
   useEffect(() => {
+    if (!session?.user || session.user.role !== "admin") return;
     apiFetch("/api/admin/items")
       .then((data) => setItems(data))
       .catch((error) => toast.error(error.message))
       .finally(() => setLoading(false));
-  }, []);
+  }, [session]);
 
   function handleSearch(e) {
     e.preventDefault();

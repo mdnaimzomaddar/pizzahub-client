@@ -24,11 +24,12 @@ export default function TransactionsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!session?.user || session.user.role !== "admin") return;
     apiFetch("/api/admin/transactions")
       .then(setTransactions)
       .catch((error) => toast.error(error.message))
       .finally(() => setLoading(false));
-  }, []);
+  }, [session]);
 
   if (loading) return <p className="animate-pulse text-gray-500">Loading transactions...</p>;
 
