@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api-client";
+import { authClient } from "@/lib/auth-client";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -20,6 +21,7 @@ const statusColor = {
 };
 
 export default function TransactionsPage() {
+  const { data: session } = authClient.useSession();
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
 
