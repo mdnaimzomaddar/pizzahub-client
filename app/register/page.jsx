@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -27,6 +27,11 @@ import {
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
+
+  useEffect(() => {
+    if (!isPending && session?.user) router.replace("/dashboard");
+  }, [isPending, session, router]);
   const [loading, setLoading] = useState(false);
   const [role, setRole] = useState("customer");
   const [form, setForm] = useState({ name: "", email: "", password: "" });
@@ -62,12 +67,12 @@ export default function RegisterPage() {
     }
 
     toast.success("Account created successfully!");
-    router.push("/");
+    router.push("/dashboard");;
     router.refresh();
   }
 
     async function handleGoogle() {
-    await authClient.signIn.social({ provider: "google", callbackURL: "/" });
+    await authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" });
   }
 
   return (
