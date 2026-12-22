@@ -14,6 +14,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useRouter } from "next/navigation";
+import ConfirmButton from "@/components/ConfirmButton";
 
 const statusColor = {
   pending: "bg-yellow-100 text-yellow-800",
@@ -55,7 +56,7 @@ export default function MyItemsPage() {
   }
 
   async function deleteItem(id) {
-    if (!window.confirm("Delete this item?")) return;
+    // if (!window.confirm("Delete this item?")) return;
     try {
       await apiFetch(`/api/vendor/items/${id}`, { method: "DELETE" });
       toast.success("Item deleted");
@@ -112,9 +113,13 @@ export default function MyItemsPage() {
                           {item.status === "approved" ? "Turn Off" : "Turn On"}
                         </Button>
                       )}
-                      <Button size="sm" variant="destructive" onClick={() => deleteItem(item._id)}>
-                        Delete
-                      </Button>
+                      <ConfirmButton
+                        label="Delete"
+                        title="Delete this item permanently?"
+                        description="This will remove the item for everyone."
+                        confirmLabel="Yes, delete"
+                        onConfirm={() => deleteItem(item._id)}
+                      />
                     </div>
                   </TableCell>
                 </TableRow>

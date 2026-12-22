@@ -22,6 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import ConfirmButton from "@/components/ConfirmButton";
 
 const roleColor = {
   admin: "bg-purple-100 text-purple-800",
@@ -70,7 +71,7 @@ export default function ManageUsersPage() {
 
   async function toggleBlock(user) {
     const action = user.isBlocked ? "unblock" : "block";
-    if (!window.confirm(`Are you sure you want to ${action} ${user.name}?`)) return;
+    // if (!window.confirm(`Are you sure you want to ${action} ${user.name}?`)) return;
 
     try {
       const res = await apiFetch(`/api/admin/users/${user._id}/block`, {
@@ -151,13 +152,13 @@ export default function ManageUsersPage() {
                   </TableCell>
                   <TableCell>
                     {user.role !== "admin" && (
-                      <Button
-                        size="sm"
-                        variant={user.isBlocked ? "outline" : "destructive"}
-                        onClick={() => toggleBlock(user)}
-                      >
-                        {user.isBlocked ? "Unblock" : "Block"}
-                      </Button>
+                      <ConfirmButton
+                        label="Delete"
+                        title="Delete this item permanently?"
+                        description="This will remove the item for everyone."
+                        confirmLabel="Yes, delete"
+                        onConfirm={() => deleteItem(item._id)}
+                      />
                     )}
                   </TableCell>
                 </TableRow>

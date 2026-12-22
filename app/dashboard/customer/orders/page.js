@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/table";
 import OrderTimeline from "@/components/OrderTimeline";
 import PaymentDialog from "@/components/PaymentDialog";
+import ConfirmButton from "@/components/ConfirmButton";
 
 const statusColor = {
   pending: "bg-yellow-100 text-yellow-800",
@@ -47,7 +48,7 @@ export default function MyOrdersPage() {
   }, []);
 
   async function cancelOrder(id) {
-    if (!window.confirm("Cancel this order?")) return;
+    // if (!window.confirm("Cancel this order?")) return;
     try {
       const res = await apiFetch(`/api/orders/${id}/cancel`, { method: "PATCH" });
       toast.success(res.message);
@@ -115,13 +116,13 @@ export default function MyOrdersPage() {
                         </Button>
 
                         {order.status === "pending" && (
-                          <Button
-                            size="sm"
-                            variant="destructive"
-                            onClick={() => cancelOrder(order._id)}
-                          >
-                            Cancel
-                          </Button>
+                          <ConfirmButton
+                            label="Delete"
+                            title="Delete this item permanently?"
+                            description="This will remove the item for everyone."
+                            confirmLabel="Yes, delete"
+                            onConfirm={() => deleteItem(item._id)}
+                          />
                         )}
 
                         {order.status === "accepted" &&

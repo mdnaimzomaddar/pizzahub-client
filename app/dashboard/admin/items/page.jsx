@@ -22,6 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import ConfirmButton from "@/components/ConfirmButton";
 
 const statusColor = {
   pending: "bg-yellow-100 text-yellow-800",
@@ -83,7 +84,15 @@ export default function AdminItemsPage() {
   }
 
   async function deleteItem(id) {
-    if (!window.confirm("Delete this item permanently?")) return;
+     async function deleteItem(id) {
+    try {
+      await apiFetch(`/api/admin/items/${id}`, { method: "DELETE" });
+      toast.success("Item deleted");
+      loadItems();
+    } catch (error) {
+      toast.error(error.message);
+    }
+  }
     try {
       await apiFetch(`/api/admin/items/${id}`, { method: "DELETE" });
       toast.success("Item deleted");
@@ -181,9 +190,13 @@ export default function AdminItemsPage() {
                           Reject
                         </Button>
                       )}
-                      <Button size="sm" variant="destructive" onClick={() => deleteItem(item._id)}>
-                        Delete
-                      </Button>
+                      <ConfirmButton
+                        label="Delete"
+                        title="Delete this item permanently?"
+                        description="This will remove the item for everyone."
+                        confirmLabel="Yes, delete"
+                        onConfirm={() => deleteItem(item._id)}
+                      />
                     </div>
                   </TableCell>
                 </TableRow>

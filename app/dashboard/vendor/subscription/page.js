@@ -7,6 +7,7 @@ import { apiFetch } from "@/lib/api-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import ConfirmButton from "@/components/ConfirmButton";
 
 const plans = [
   {
@@ -50,7 +51,7 @@ export default function SubscriptionPage() {
   }
 
   async function cancelSubscription() {
-    if (!window.confirm("Cancel your Premium subscription?")) return;
+    // if (!window.confirm("Cancel your Premium subscription?")) return;
     try {
       const res = await apiFetch("/api/payment/cancel-subscription", { method: "POST" });
       toast.success(res.message);
@@ -105,9 +106,13 @@ export default function SubscriptionPage() {
                   </Button>
                 )}
                 {plan.key === "premium" && status.plan === "premium" && (
-                  <Button variant="outline" onClick={cancelSubscription} className="w-full">
-                    Cancel Subscription
-                  </Button>
+                  <ConfirmButton
+                    label="Delete"
+                    title="Delete this item permanently?"
+                    description="This will remove the item for everyone."
+                    confirmLabel="Yes, delete"
+                    onConfirm={() => deleteItem(item._id)}
+                  />
                 )}
               </CardContent>
             </Card>

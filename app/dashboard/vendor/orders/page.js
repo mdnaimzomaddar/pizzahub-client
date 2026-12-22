@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import ConfirmButton from "@/components/ConfirmButton";
 
 const statusColor = {
   pending: "bg-yellow-100 text-yellow-800",
@@ -101,9 +102,13 @@ export default function VendorOrdersPage() {
                         >
                           Accept
                         </Button>
-                        <Button size="sm" variant="outline" onClick={() => updateOrder(order._id, "rejected")}>
-                          Reject
-                        </Button>
+                        <ConfirmButton
+                          label="Delete"
+                          title="Delete this item permanently?"
+                          description="This will remove the item for everyone."
+                          confirmLabel="Yes, delete"
+                          onConfirm={() => deleteItem(item._id)}
+                        />
                       </div>
                     )}
                   </TableCell>
