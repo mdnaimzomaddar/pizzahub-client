@@ -47,7 +47,7 @@ export default function Navbar() {
         onSuccess: () => {
           toast.success("Logged out");
           setOpen(false);
-          router.push("/");
+          router.push("/dashboard");;
           router.refresh();
         },
       },
