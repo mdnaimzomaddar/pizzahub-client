@@ -55,7 +55,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="bg-orange-50 px-4 py-12">
+    <main className="bg-orange-50 px-4 py-12 dark:bg-gray-950">
       <Card className="mx-auto max-w-md">
         <CardHeader>
           <CardTitle className="text-2xl text-red-700">Welcome back</CardTitle>

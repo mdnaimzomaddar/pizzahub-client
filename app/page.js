@@ -42,15 +42,15 @@ async function FeaturedItems() {
 function SectionTitle({ title, subtitle }) {
   return (
     <div className="mb-8 text-center">
-      <h2 className="font-display text-3xl font-bold text-red-700">{title}</h2>
-      {subtitle && <p className="mt-2 text-gray-600">{subtitle}</p>}
+      <h2 className="font-display text-3xl font-bold text-red-700 dark:text-red-400">{title}</h2>
+      {subtitle && <p className="mt-2 text-gray-600 dark:text-gray-400">{subtitle}</p>}
     </div>
   );
 }
 
 export default function Home() {
   return (
-    <main className="bg-orange-50">
+    <main className="bg-orange-50 dark:bg-gray-950">
       {/* Banner */}
       {/* Banner */}
       <section className="relative overflow-hidden bg-[#2a0a07] text-white">
@@ -116,7 +116,7 @@ export default function Home() {
       </section>
 
       {/* Categories */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-16 dark:bg-gray-900">
         <div className="mx-auto max-w-6xl px-4">
           <SectionTitle title="Pizza Categories" subtitle="Find exactly what you are craving" />
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
@@ -124,7 +124,7 @@ export default function Home() {
               <AnimatedSection key={cat.name} delay={index * 0.06}>
                 <Link
                   href={`/menu?category=${encodeURIComponent(cat.name)}`}
-                  className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border bg-orange-50 p-5 text-center transition hover:border-red-500 hover:shadow-md"
+                  className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border bg-orange-50 p-5 text-center transition hover:border-red-500 hover:shadow-md dark:bg-gray-800"
                 >
                   <span className="text-4xl">{cat.emoji}</span>
                   <span className="text-sm font-semibold text-gray-800">{cat.name}</span>
@@ -208,10 +208,10 @@ export default function Home() {
             const Icon = item.icon;
             return (
               <AnimatedSection key={item.title} delay={index * 0.08} className="h-full">
-                <div className="h-full rounded-xl border bg-white p-6 text-center shadow-sm">
-                  <Icon className="mx-auto mb-3 text-3xl text-red-600" />
-                  <h3 className="font-bold">{item.title}</h3>
-                  <p className="mt-2 text-sm text-gray-600">{item.text}</p>
+                <div className="h-full rounded-xl border bg-white p-6 text-center shadow-sm dark:border-gray-700 dark:bg-gray-900">
+                  <Icon className="mx-auto mb-3 text-3xl text-red-600 dark:text-red-400" />
+                  <h3 className="font-bold dark:text-gray-100">{item.title}</h3>
+                  <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{item.text}</p>
                 </div>
               </AnimatedSection>
             );
@@ -220,7 +220,7 @@ export default function Home() {
       </section>
 
       {/* How PizzaHub Works */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-16 dark:bg-gray-900">
         <div className="mx-auto max-w-6xl px-4">
           <SectionTitle title="How PizzaHub Works" subtitle="Three simple steps to your pizza" />
           <div className="grid gap-6 md:grid-cols-3">
@@ -228,10 +228,10 @@ export default function Home() {
               const Icon = step.icon;
               return (
                 <AnimatedSection key={step.title} delay={index * 0.1} className="h-full">
-                  <div className="h-full rounded-xl bg-orange-50 p-6 text-center">
-                    <Icon className="mx-auto mb-3 text-3xl text-orange-600" />
-                    <h3 className="font-bold">{step.title}</h3>
-                    <p className="mt-2 text-sm text-gray-600">{step.text}</p>
+                  <div className="h-full rounded-xl bg-orange-50 p-6 text-center dark:bg-gray-800">
+                    <Icon className="mx-auto mb-3 text-3xl text-orange-600 dark:text-orange-400" />
+                    <h3 className="font-bold dark:text-gray-100">{step.title}</h3>
+                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{step.text}</p>
                   </div>
                 </AnimatedSection>
               );

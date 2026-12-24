@@ -9,7 +9,7 @@ async function MenuList({ query }) {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-xl border bg-white py-16 text-center">
+      <div className="rounded-xl border bg-white py-16 text-center dark:bg-gray-900">
         <p className="text-5xl">🍕</p>
         <p className="mt-3 text-lg font-semibold text-gray-700">No items found</p>
         <p className="text-sm text-gray-500">Try changing your search or filters.</p>
@@ -47,7 +47,7 @@ export default async function MenuPage({ searchParams }) {
   const queryString = query.toString() ? `?${query.toString()}` : "";
 
   return (
-    <main className="bg-orange-50">
+    <main className="bg-orange-50 dark:bg-gray-950">
       <div className="mx-auto max-w-6xl px-4 py-12">
         <MenuBanner />
 

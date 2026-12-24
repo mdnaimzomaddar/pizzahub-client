@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { uploadImage } from "@/lib/imgbb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,40 +36,56 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [role, setRole] = useState("customer");
   const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [profileImage, setProfileImage] = useState(null);
+  const [passwordError, setPasswordError] = useState("");
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
+  function validatePassword(password) {
+    if (password.length < 6) return "Password must be at least 6 characters";
+    if (!/[A-Z]/.test(password)) return "Password must have one uppercase letter";
+    if (!/[a-z]/.test(password)) return "Password must have one lowercase letter";
+    return "";
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (form.password.length < 6) {
-      return toast.error("Password must be at least 6 characters");
-    }
-    if (!/[A-Z]/.test(form.password)) {
-      return toast.error("Password must have one uppercase letter");
-    }
-    if (!/[a-z]/.test(form.password)) {
-      return toast.error("Password must have one lowercase letter");
+    const pwError = validatePassword(form.password);
+    if (pwError) {
+      setPasswordError(pwError);
+      return toast.error(pwError);
     }
 
     setLoading(true);
-    const { error } = await authClient.signUp.email({
-      name: form.name,
-      email: form.email,
-      password: form.password,
-      role,
-    });
-    setLoading(false);
+    setPasswordError("");
+    try {
+      // Optional profile image: upload to ImgBB first, pass the URL to sign-up
+      let image = "";
+      if (profileImage) image = await uploadImage(profileImage);
 
-    if (error) {
-      return toast.error(error.message || "Sign up failed");
+      const { error } = await authClient.signUp.email({
+        name: form.name,
+        email: form.email,
+        password: form.password,
+        image,
+        role,
+      });
+      setLoading(false);
+
+      if (error) {
+        return toast.error(error.message || "Sign up failed");
+      }
+
+      toast.success("Account created successfully!");
+      router.push("/dashboard");
+      router.refresh();
+    } catch (err) {
+      setLoading(false);
+      toast.error(err?.message || "Sign up failed");
     }
-
-    toast.success("Account created successfully!");
-    router.push("/dashboard");;
-    router.refresh();
   }
 
     async function handleGoogle() {
@@ -76,7 +93,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="bg-orange-50 px-4 py-12">
+    <main className="bg-orange-50 px-4 py-12 dark:bg-gray-950">
       <Card className="mx-auto max-w-md">
         <CardHeader>
           <CardTitle className="text-2xl text-red-700">Create your account</CardTitle>
@@ -97,10 +114,32 @@ export default function RegisterPage() {
 
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" name="password" required value={form.password} onChange={handleChange} />
+              <Input
+                id="password"
+                type="password"
+                name="password"
+                required
+                value={form.password}
+                onChange={(e) => {
+                  handleChange(e);
+                  if (passwordError) setPasswordError("");
+                }}
+              />
               <p className="text-xs text-gray-500">
                 Min 6 characters, with one uppercase and one lowercase letter.
               </p>
+              {passwordError && <p className="text-xs font-medium text-red-600">{passwordError}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="profileImage">Profile Image (optional)</Label>
+              <Input
+                id="profileImage"
+                type="file"
+                accept="image/*"
+                onChange={(e) => setProfileImage(e.target.files[0] || null)}
+              />
+              {profileImage && <p className="text-xs text-gray-500">{profileImage.name} selected</p>}
             </div>
 
             <div className="space-y-2">

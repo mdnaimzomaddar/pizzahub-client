@@ -46,7 +46,7 @@ export default function MenuCard({ item }) {
       </div>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-5 dark:bg-gray-900">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-display line-clamp-2 min-h-14 flex-1 text-xl font-bold text-gray-900">
             {item.itemName}

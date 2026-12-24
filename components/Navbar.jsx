@@ -11,6 +11,7 @@ import { apiFetch } from "@/lib/api-client";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import ThemeToggle from "@/components/ThemeToggle";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -98,6 +99,7 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="flex items-center justify-end gap-3">
+          <ThemeToggle />
           {cartButton}
 
           <div className="hidden items-center gap-4 md:flex">

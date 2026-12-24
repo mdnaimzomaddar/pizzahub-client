@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
+import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Playfair_Display } from "next/font/google";
 import FavoritesProvider from "@/components/FavoritesProvider";
@@ -34,12 +35,14 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="flex flex-col" suppressHydrationWarning>
-        <FavoritesProvider>
-          <Navbar />
-          <div className="flex-1">{children}</div>
-          <Footer />
-          <Toaster richColors position="top-right" />
-        </FavoritesProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <FavoritesProvider>
+            <Navbar />
+            <div className="flex-1">{children}</div>
+            <Footer />
+            <Toaster richColors position="top-right" />
+          </FavoritesProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
