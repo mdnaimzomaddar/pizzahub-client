@@ -117,11 +117,11 @@ export default function MyOrdersPage() {
 
                         {order.status === "pending" && (
                           <ConfirmButton
-                            label="Delete"
-                            title="Delete this item permanently?"
-                            description="This will remove the item for everyone."
-                            confirmLabel="Yes, delete"
-                            onConfirm={() => deleteItem(item._id)}
+                            label="Cancel"
+                            title="Cancel this order?"
+                            description="The vendor will be notified that you no longer want this order."
+                            confirmLabel="Yes, cancel"
+                            onConfirm={() => cancelOrder(order._id)}
                           />
                         )}
 
